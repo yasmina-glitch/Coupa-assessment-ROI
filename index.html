@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupa ROI assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Coupa ROI assessment</p>
+      <h1>How much ROI could Coupa deliver for your business?</h1>
+      <p class="benchmark-line">Compare your organization against the <strong>276% ROI benchmark.</strong></p>
+      <p class="subhead">
+        Estimate your organization's projected ROI using the methodology from the Forrester Total Economic Impact™ study on Coupa's Source-to-Pay platform, commissioned by Coupa.
+      </p>
+    </section>
+
+    <section class="assessment-card">
+      <form id="roiForm" class="form" novalidate>
+        <div class="form-grid">
+          <label>
+            Company name
+            <input id="companyName" name="companyName" type="text" placeholder="Pivot" autocomplete="organization" />
+            <span class="error" id="companyNameError"></span>
+          </label>
+
+          <label>
+            Annual revenue
+            <input id="revenue" name="revenue" type="text" inputmode="numeric" placeholder="$100,000,000" autocomplete="off" />
+            <span class="error" id="revenueError"></span>
+          </label>
+
+          <label>
+            Employees
+            <input id="employees" name="employees" type="text" inputmode="numeric" placeholder="1,200" autocomplete="off" />
+            <span class="error" id="employeesError"></span>
+          </label>
+
+          <label>
+            Coupa renewal date (MM/YYYY)
+            <input id="renewalDate" name="renewalDate" type="month" />
+            <span class="error" id="renewalDateError"></span>
+          </label>
+
+          <label>
+            Annual AP invoices <span class="optional">(optional)</span>
+            <input id="invoices" name="invoices" type="text" inputmode="numeric" placeholder="We'll estimate this if left blank" autocomplete="off" />
+            <span class="error" id="invoicesError"></span>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-button">Calculate my ROI</button>
+      </form>
+
+      <section id="loading" class="loading hidden" aria-live="polite">
+        <h2>Building your assessment...</h2>
+        <ul>
+          <li>Estimating savings</li>
+          <li>Modeling implementation costs</li>
+          <li>Comparing against the 276% benchmark</li>
+          <li>Finalizing your ROI estimate</li>
+        </ul>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-header">
+          <p class="eyebrow">Estimated result</p>
+          <h2 id="resultTitle">Your estimated ROI</h2>
+          <p id="resultMessage" class="muted"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card hero-kpi">
+            <span class="kpi-label">Estimated 3-year ROI</span>
+            <strong id="roiOutput" class="kpi-value">—</strong>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">3-year benefits</span>
+            <strong id="benefitsOutput" class="kpi-value">—</strong>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">3-year costs</span>
+            <strong id="costsOutput" class="kpi-value">—</strong>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Payback</span>
+            <strong id="paybackOutput" class="kpi-value">—</strong>
+          </article>
+        </div>
+
+        <div class="benchmark">
+          <div>
+            <span class="kpi-label">Your estimated ROI</span>
+            <div class="bar"><span id="yourBar"></span></div>
+            <strong id="yourBenchmarkLabel">—</strong>
+          </div>
+
+          <div>
+            <span class="kpi-label">276% ROI benchmark</span>
+            <div class="bar benchmark-bar"><span></span></div>
+            <strong>276%</strong>
+          </div>
+        </div>
+
+        <div class="savings-breakdown">
+          <h3>Estimated annual savings breakdown</h3>
+          <div class="breakdown-row">
+            <span>Procurement savings</span>
+            <strong id="procurementSavingsOutput">—</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>AP automation savings</span>
+            <strong id="apSavingsOutput">—</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Process efficiency savings</span>
+            <strong id="processSavingsOutput">—</strong>
+          </div>
+          <div class="breakdown-row total">
+            <span>Total annual savings</span>
+            <strong id="annualSavingsOutput">—</strong>
+          </div>
+        </div>
+
+        <button id="ctaButton" type="button" class="primary-button cta-button">—</button>
+
+        <p class="disclaimer">
+          <strong>About this assessment</strong><br />
+          This calculator provides an indicative estimate based on the information you provide.
+          The <strong>276% ROI benchmark</strong> is sourced from the commissioned Forrester Total
+          Economic Impact™ study of Coupa's Source-to-Pay (S2P) platform. Actual business outcomes
+          will vary based on spend profile, operating model, implementation approach, adoption,
+          and procurement maturity.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
