@@ -1,4 +1,4 @@
-const BENCHMARK_ROI = 276;
+const BENCHMARK_ROI = 250;
 const DEMO_URL = "https://home.pivotapp.ai/";
 
 const MODEL = {
@@ -322,11 +322,11 @@ function renderResults(inputs, output) {
   let message = "";
   let cta = "";
 
-  if (output.roi >= BENCHMARK_ROI) {
+  if (output.roi > BENCHMARK_ROI) {
     message = "You're ahead of the benchmark.";
     cta = "Schedule an ROI review";
   } else if (output.roi > 0) {
-    message = "There's room to improve. See how you compare to the 276% benchmark.";
+    message = "There's room to improve. See how you compare to the over 250% ROI benchmark.";
     cta = "See how you compare";
   } else {
     message = `Your projected ROI is negative. Explore your options before your next renewal: ${renewalLabel}.`;
