@@ -308,7 +308,7 @@ function renderResults(inputs, output) {
   document.getElementById("benefitsOutput").textContent = money(output.threeYearBenefits);
   document.getElementById("costsOutput").textContent = money(output.threeYearCosts);
   document.getElementById("paybackOutput").textContent =
-    output.paybackMonths > 36 ? ">36 months" : `${Math.round(output.paybackMonths)} months`;
+    formatPaybackYears(output.paybackMonths);
 
   document.getElementById("procurementSavingsOutput").textContent = money(output.procurementSavings);
   document.getElementById("apSavingsOutput").textContent = money(output.apAutomationSavings);
@@ -377,3 +377,10 @@ form.addEventListener("submit", (event) => {
 document.getElementById("ctaButton").addEventListener("click", () => {
   window.location.href = DEMO_URL;
 });
+
+function formatPaybackYears(months) {
+  if (!Number.isFinite(months) || months > 36) return "More than 3 years";
+  const years = Math.round((months / 12) * 10) / 10;
+  if (years < 0.1) return "Under 0.1 years";
+  return `${years} ${years === 1 ? "year" : "years"}`;
+}
